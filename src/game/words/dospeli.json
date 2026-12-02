@@ -1,0 +1,29 @@
+{
+  "id": "dospeli",
+  "name": "18+ Sprosté",
+  "description": "Nevhodné pro babičku. Sprostá a peprná slova.",
+  "emoji": "🔞",
+  "adult": true,
+  "defaultOn": false,
+  "groups": [
+    { "words": ["prdel", "postel", "kostel", "učitel", "kotel"] },
+    { "words": ["chcát", "srát", "spát", "hrát", "lhát"] },
+    { "words": ["sráč", "hráč", "pláč", "koláč", "tkáč"] },
+    { "words": ["chlast", "vlast", "past", "slast", "část"] },
+    { "words": ["kokot", "robot", "idiot", "život", "pivot"] },
+    { "words": ["debil", "mobil", "profil", "styl", "automobil"] },
+    { "words": ["sex", "Durex", "index", "kodex", "rex"] },
+    { "words": ["kunda", "sekunda", "rotunda", "Rosamunda"] },
+    { "words": ["kretén", "fén", "terén", "gen", "Ben"] },
+    { "words": ["vocas", "čas", "hlas", "vlas", "kvas"] },
+    { "words": ["vůl", "stůl", "půl", "sůl", "kůl"] },
+    { "words": ["svině", "kuchyně", "bohyně", "přítelkyně"] },
+    { "words": ["blbec", "konec", "hrnec", "zvonec", "tanec"] },
+    { "words": ["kozy", "pózy", "nosy", "vosy"] },
+    { "words": ["prdy", "tvrdý", "hrdý", "Brdy"] },
+    { "words": ["šukat", "ťukat", "kukat", "čukat"] },
+    { "words": ["zadek", "dědek", "obědek", "předek"] },
+    { "words": ["chcanky", "tanky", "banky", "Hanky"] },
+    { "words": ["ožrala", "chrápala", "zpívala", "tancovala"] }
+  ]
+}
