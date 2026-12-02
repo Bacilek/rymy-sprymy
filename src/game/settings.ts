@@ -1,6 +1,6 @@
 // Game settings: persisted in localStorage, shareable through the URL.
 import { BEATS, DEFAULT_BEAT } from '../audio/beats';
-import { DEFAULT_PACKS, PACKS } from './packs';
+import { DEFAULT_PACKS, PACKS, normalizePackId } from './packs';
 import { randomSeed } from './rng';
 import { LENGTHS, SCHEMES, type Scheme, type WordDisplay } from './scheme';
 
@@ -49,7 +49,7 @@ export function defaultSettings(): Settings {
 function sanitize(s: Partial<Settings>): Settings {
   const d = defaultSettings();
   const out = { ...d, ...s };
-  out.packs = (out.packs ?? []).filter((id) => PACKS.some((p) => p.id === id));
+  out.packs = (out.packs ?? []).map(normalizePackId).filter((id) => PACKS.some((p) => p.id === id));
   if (out.packs.length === 0) out.packs = d.packs;
   if (!SCHEMES.some((x) => x.id === out.scheme)) out.scheme = d.scheme;
   if (!(LENGTHS as readonly number[]).includes(out.length)) out.length = d.length;

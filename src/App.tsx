@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BEATS, getBeat } from './audio/beats';
+import { BEATS, ENERGY_LABEL, getBeat } from './audio/beats';
 import { engine } from './audio/engine';
 import { recorder, type Recording } from './audio/recorder';
 import HelpModal from './components/HelpModal';
@@ -317,7 +317,7 @@ export default function App() {
               <div>
                 <b>{beat.name}</b>
                 <small>
-                  {beat.bpm} BPM · {beat.style} · {beat.energy}
+                  {beat.bpm} BPM · {beat.style} · {ENERGY_LABEL[beat.energy]}
                 </small>
                 <small className="mood">{beat.mood}</small>
               </div>

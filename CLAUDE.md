@@ -10,6 +10,7 @@ Hraje beat, míček skáče po 4 políčkách (doby 1–4), každý takt má cí
 - Commit zprávy končí řádkem: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`
 - Po každém kroku aktualizuj `docs/STATUS.md` (hotovo / rozpracováno / další kroky). Rozhodnutí zapisuj do `docs/DECISIONS.md`.
 - Uživatel komunikuje česky, odpovídej česky. Neboj se ptát (AskUserQuestion).
+- **Kód, názvy souborů, id a identifikátory vždy anglicky** (např. `basic.json`, `energy: 'low'`). Česky jsou jen texty pro hráče (slova, popisky v UI) a dokumentace v `docs/`.
 - Primární cíl: web. Mobilní apka (PWA/Capacitor) je bonus na konec. Nahrávání mic+beat je bonus.
 
 ## Příkazy

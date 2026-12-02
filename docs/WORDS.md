@@ -5,7 +5,7 @@ Balíčky jsou v `src/game/words/<id>.json` a registrují se v `src/game/packs.t
 ## Formát
 ```json
 {
-  "id": "zakladni",
+  "id": "basic",
   "name": "Základní",
   "description": "Běžná slova, snadné rýmy",
   "emoji": "🎤",

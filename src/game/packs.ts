@@ -1,7 +1,7 @@
-import zakladni from './words/zakladni.json';
-import silvestr from './words/silvestr.json';
-import tezky from './words/tezky.json';
-import dospeli from './words/dospeli.json';
+import basic from './words/basic.json';
+import party from './words/party.json';
+import hard from './words/hard.json';
+import adult from './words/adult.json';
 
 export interface WordPack {
   id: string;
@@ -14,7 +14,11 @@ export interface WordPack {
 }
 
 // Add new packs here (see docs/WORDS.md)
-export const PACKS: WordPack[] = [zakladni, silvestr, tezky, dospeli];
+export const PACKS: WordPack[] = [basic, party, hard, adult];
+
+/** old (Czech) pack ids → current ids, so saved settings and old share links keep working */
+const LEGACY_IDS: Record<string, string> = { zakladni: 'basic', silvestr: 'party', tezky: 'hard', dospeli: 'adult' };
+export const normalizePackId = (id: string) => LEGACY_IDS[id] ?? id;
 
 export const DEFAULT_PACKS = PACKS.filter((p) => p.defaultOn).map((p) => p.id);
 

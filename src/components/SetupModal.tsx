@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BEATS } from '../audio/beats';
+import { BEATS, ENERGY_LABEL } from '../audio/beats';
 import { PACKS, packWordCount } from '../game/packs';
 import { DISPLAYS, LENGTHS, SCHEMES } from '../game/scheme';
 import type { Settings } from '../game/settings';
@@ -87,7 +87,7 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
           <button key={b.id} className={'beat-item' + (s.beatId === b.id ? ' on' : '')} onClick={() => onChange({ beatId: b.id })}>
             <b>{b.name}</b>
             <small>
-              {b.bpm} BPM · {b.style} · {b.energy}
+              {b.bpm} BPM · {b.style} · {ENERGY_LABEL[b.energy]}
             </small>
           </button>
         ))}

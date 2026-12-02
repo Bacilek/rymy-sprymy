@@ -12,3 +12,7 @@
 - Další takty se kreslí jako dlaždice ve stejné mřížce (`--lane-cols`) jako aktivní řada → slova jsou zarovnaná pod sebou.
 - Po posledním taktu (doznívání crashe) se deska už neaktualizuje – dřív přetekla na takt N+1 a ukázala stejné slovo znovu.
 - Přidáno 5 beatů v pásmu 72–90 BPM (uživatel chce víc pomalých); `BEATS` je řazený podle BPM.
+
+## 2026-12-02 – Anglické názvy v kódu
+- Soubory, id balíčků a identifikátory jsou anglicky (`basic`, `party`, `hard`, `adult`; energie beatu `low/medium/high` + české popisky v `ENERGY_LABEL`). Česky zůstává jen obsah pro hráče.
+- Staré id balíčků (`zakladni`, …) se mapují přes `normalizePackId`, takže uložené nastavení i staré odkazy fungují.

@@ -1,5 +1,5 @@
 {
-  "id": "silvestr",
+  "id": "party",
   "name": "Silvestr & párty",
   "description": "Půlnoc, šampus, ohňostroj a kocovina.",
   "emoji": "🎆",
@@ -9,8 +9,8 @@
     { "words": ["noc", "moc", "pomoc", "nemoc", "půlnoc"] },
     { "words": ["raketa", "planeta", "kometa", "cigareta", "toaleta"] },
     { "words": ["ohňostroj", "nástroj", "boj", "pokoj", "zbroj"] },
-    { "words": ["šampus", "krampus", "pokus", "autobus", "plus"] },
-    { "words": ["pivo", "divo", "pečivo", "palivo", "krmivo"] },
+    { "words": ["šampus", "krampu", "pokus", "autobus", "plus"] },
+    { "words": ["pečivo", "palivo", "krmivo"] },
     { "words": ["rok", "šok", "krok", "skok", "cvok"] },
     { "words": ["radost", "opilost", "veselost", "slavnost", "hojnost"] },
     { "words": ["kocovina", "hodina", "slanina", "svačina", "lavina"] },
