@@ -13,6 +13,7 @@ _Aktualizuj po každém kroku._
 - Fáze 6: Párty režim (jména, střídání po N taktech, upozornění takt předem), velký režim pro projektor, fullscreen, klávesy (mezerník/N/F/S).
 - Úpravy po testu: konec hry už neopakuje poslední slovo (míček zaparkuje na 4), další takty jako dlaždice ve stejné mřížce jako aktivní řada, +5 pomalých beatů (72, 80, 82, 88, 90 BPM), bedna seřazená podle tempa (celkem 13 beatů).
 - Nastavení jen na jednom místě: tlačítko ⚙ Nastavení v hlavičce (odstraněno „⚙ Upravit“ pod deskou a „Celé nastavení →“ v kartě; karta je jen přehled „Aktuální hra“).
+- Beaty v2: harmonie po stupních stupnice (vše v tónině, akordy diatonické), patterny se mění po taktech, aranžmá (melodie jen ve 2. půlce každých 8 taktů, fill v 8. taktu, drop v 16., crash na začátku fráze, riser u rychlých), nové nástroje (zvonek, flétna, G-funk synth, žestě, piano, rim, shaker, kravský zvonec, 808 se sklouznutím), reverb, tónový filtr, vinyl, déšť (Deštivá Praha).
 - Fáze 7: nahrávání (`src/audio/recorder.ts`, `src/components/MicSetup.tsx`) – výběr mikrofonu, měřák hlasitosti, zesílení, mix hlas+beat → webm/m4a, přehrání a stažení v kartě Nahrávky (jen v paměti, po reloadu zmizí).
 - Logika generování otestovaná přes Vite SSR (deterministická, žádná chybějící slova).
 

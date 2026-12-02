@@ -27,3 +27,6 @@
 
 ## 2026-12-02 – Nastavení jen na jednom místě
 Uživateli vadilo, že nastavení šlo otevřít ze 3 míst. Zůstává jen tlačítko ⚙ Nastavení v hlavičce (+ klávesa S). Karta v boku je jen přehled aktuální hry, není klikací.
+
+## 2026-12-02 – Beaty v2
+Uživatel: beaty zněly odbytě, každý takt stejný, Deštivá Praha nesedí. Příčina: basa/akordy v pevných půltónech (tóny mimo stupnici, VI. stupeň jako moll). Nově: `scale` + akordy a basa jako stupně stupnice; patterny mohou být pole (takt N = arr[N % len]); engine dělá aranžmá (A/B půlky, fill, drop, crash). Id beatů zachována kvůli sdíleným URL.
