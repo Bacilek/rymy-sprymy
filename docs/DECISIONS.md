@@ -16,3 +16,8 @@
 ## 2026-12-02 – Anglické názvy v kódu
 - Soubory, id balíčků a identifikátory jsou anglicky (`basic`, `party`, `hard`, `adult`; energie beatu `low/medium/high` + české popisky v `ENERGY_LABEL`). Česky zůstává jen obsah pro hráče.
 - Staré id balíčků (`zakladni`, …) se mapují přes `normalizePackId`, takže uložené nastavení i staré odkazy fungují.
+
+## 2026-12-02 – Pravidla slov od uživatele
+- Skupina = jeden společný rým se stejným počtem slabik; jména jen v 1. pádě; žádné fráze.
+- Minimum skupiny sníženo na 2 slova; generátor vybírá pro písmeno schématu skupinu s dostatkem slov (AAAA → 4+).
+- Nový balíček `slavkov` (jména a inside jokes), výchozí vypnutý – kvůli veřejnému webu.

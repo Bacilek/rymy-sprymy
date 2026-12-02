@@ -1,5 +1,5 @@
 // Validates word packs in src/game/words/*.json
-// - each group has >= 4 unique words
+// - each group has >= 2 words (pairs are used by AABB/ABAB/ABBA, AAAA needs groups of 4+)
 // - no word appears twice within a pack
 // - required fields present
 import { readdirSync, readFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ for (const f of files) {
   const seen = new Map();
   pack.groups.forEach((g, i) => {
     if (!Array.isArray(g.words)) return err(`${f}: group ${i} has no words array`);
-    if (g.words.length < 4) err(`${f}: group ${i} (${g.words.join(', ')}) has < 4 words`);
+    if (g.words.length < 2) err(`${f}: group ${i} (${g.words.join(', ')}) has < 2 words`);
     for (const w of g.words) {
       const k = w.toLowerCase().trim();
       if (seen.has(k)) err(`${f}: "${w}" in group ${i} duplicates group ${seen.get(k)}`);
@@ -37,7 +37,8 @@ for (const f of files) {
     }
   });
   const words = pack.groups.reduce((n, g) => n + g.words.length, 0);
-  console.log(`✓ ${f}: ${pack.groups.length} groups, ${words} words`);
+  const quads = pack.groups.filter((g) => g.words.length >= 4).length;
+  console.log(`✓ ${f}: ${pack.groups.length} groups (${quads} with 4+ words), ${words} words`);
 }
 
 if (errors) {

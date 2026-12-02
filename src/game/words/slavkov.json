@@ -1,0 +1,31 @@
+{
+  "id": "slavkov",
+  "name": "Slavkov",
+  "description": "Naše jména a inside jokes.",
+  "emoji": "🏰",
+  "adult": false,
+  "defaultOn": false,
+  "groups": [
+    { "words": ["Marek", "Jarek", "barek"] },
+    { "words": ["Slavkov", "Pavlov", "Jankov", "Brumov"] },
+    { "words": ["Lukáš", "guláš", "Tomáš"] },
+    { "words": ["Veronika", "harmonika"] },
+    { "words": ["Jiřina", "hodina", "rodina", "malina"] },
+    { "words": ["Mája", "Pája", "Kája"] },
+    { "words": ["Filda", "Hilda", "Vilda"] },
+    { "words": ["Pokemon", "démon", "Šimon"] },
+    { "words": ["Dotka", "fotka", "vodka", "plotka"] },
+    { "words": ["Zlatka", "chatka", "matka"] },
+    { "words": ["Klec", "pec", "švec"] },
+    { "words": ["Sportera", "opera", "kamera"] },
+    { "words": ["Ríša", "Míša", "říša"] },
+    { "words": ["Janča", "Hanča", "Manča"] },
+    { "words": ["Radek", "zadek"] },
+    { "words": ["Nikol", "symbol", "Mongol"] },
+    { "words": ["Dan", "Jan", "klan", "fan"] },
+    { "words": ["Světlanka", "Milanka", "Ivanka"] },
+    { "words": ["Mrožík", "nožík"] },
+    { "words": ["Terka", "Věrka"] },
+    { "words": ["Raduna", "laguna", "tribuna", "koruna", "fortuna"] }
+  ]
+}
