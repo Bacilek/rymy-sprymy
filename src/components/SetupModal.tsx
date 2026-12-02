@@ -3,6 +3,7 @@ import { BEATS } from '../audio/beats';
 import { PACKS, packWordCount } from '../game/packs';
 import { DISPLAYS, LENGTHS, SCHEMES } from '../game/scheme';
 import type { Settings } from '../game/settings';
+import MicSetup from './MicSetup';
 import Modal from './Modal';
 
 interface Props {
@@ -112,6 +113,9 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
         </select>
         taktech
       </label>
+
+      <h3 className="eyebrow">Mikrofon & nahrávání</h3>
+      <MicSetup settings={s} onChange={onChange} />
 
       <h3 className="eyebrow">Ostatní</h3>
       <label className="inline">

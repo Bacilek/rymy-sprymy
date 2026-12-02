@@ -19,6 +19,9 @@ export interface Settings {
   countIn: boolean;
   big: boolean;
   volume: number;
+  record: boolean;
+  micId: string;
+  micBoost: number;
 }
 
 const KEY = 'rymy-sprymy:settings';
@@ -37,6 +40,9 @@ export function defaultSettings(): Settings {
     countIn: true,
     big: false,
     volume: 0.9,
+    record: false,
+    micId: '',
+    micBoost: 1,
   };
 }
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BEATS, getBeat } from './audio/beats';
 import { engine } from './audio/engine';
+import { recorder, type Recording } from './audio/recorder';
 import HelpModal from './components/HelpModal';
 import LiveBoard from './components/LiveBoard';
 import SetupModal from './components/SetupModal';
@@ -20,6 +21,7 @@ export default function App() {
   const [previewing, setPreviewing] = useState(false);
   const [modal, setModal] = useState<'setup' | 'help' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [recordings, setRecordings] = useState<Recording[]>([]);
   const barRef = useRef(0);
 
   const beat = getBeat(settings.beatId);
@@ -63,9 +65,24 @@ export default function App() {
     });
   }, []);
 
+  const finishRecording = useCallback(async () => {
+    if (!recorder.active) return;
+    const stamp = new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+    const rec = await recorder.stop(`${beat.name} · ${stamp}`);
+    if (rec) setRecordings((r) => [rec, ...r].slice(0, 20));
+  }, [beat.name]);
+
   const start = useCallback(async () => {
     setPreviewing(false);
+    engine.stop();
     barRef.current = 0;
+    if (settings.record) {
+      try {
+        await recorder.start(settings.micId || undefined, settings.micBoost);
+      } catch {
+        showToast('Mikrofon nejde – hraju bez nahrávání');
+      }
+    }
     setPhase('playing');
     await engine.start(beat, {
       countInBars,
@@ -73,16 +90,18 @@ export default function App() {
       onEnd: () => {
         setPhase('done');
         recordBars(settings.length, true);
+        void finishRecording();
       },
     });
-  }, [beat, countInBars, settings.length, recordBars]);
+  }, [beat, countInBars, settings.length, settings.record, settings.micId, settings.micBoost, recordBars, finishRecording]);
 
   const stop = useCallback(() => {
     engine.stop();
     if (phase === 'playing') recordBars(Math.max(0, barRef.current), false);
+    void finishRecording();
     setPhase('idle');
     setPreviewing(false);
-  }, [phase, recordBars]);
+  }, [phase, recordBars, finishRecording]);
 
   const freshWords = useCallback(() => {
     if (phase === 'playing') return;
@@ -319,6 +338,32 @@ export default function App() {
               </button>
             </div>
           </div>
+
+          {(settings.record || recordings.length > 0) && (
+            <div className="card recs">
+              <div className="eyebrow">
+                Nahrávky {settings.record && <span className={'rec-dot' + (playing ? ' live' : '')}>● REC</span>}
+              </div>
+              {recordings.length === 0 && <p className="hint">Po dohrání kola se tu objeví nahrávka.</p>}
+              {recordings.map((r) => (
+                <div className="rec" key={r.id}>
+                  <div className="rec-head">
+                    <b>{r.name}</b>
+                    <small>{Math.round(r.seconds)} s</small>
+                  </div>
+                  <audio controls src={r.url} preload="metadata" />
+                  <a className="link" href={r.url} download={`rymy-sprymy-${r.date.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.${r.ext}`}>
+                    ⬇ Stáhnout
+                  </a>
+                </div>
+              ))}
+              {!settings.record && (
+                <button className="link" onClick={() => update({ record: true })}>
+                  Zapnout nahrávání
+                </button>
+              )}
+            </div>
+          )}
 
           <div className="card stats">
             <div>

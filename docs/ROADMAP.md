@@ -30,8 +30,8 @@
 - [x] Režim projektor / celá obrazovka
 
 ## Fáze 7 – Bonus: mikrofon & nahrávání
-- [ ] Výběr vstupního zařízení
-- [ ] Nahrávání hlasu + beatu, přehrání, stažení
+- [x] Výběr vstupního zařízení
+- [x] Nahrávání hlasu + beatu, přehrání, stažení
 - [ ] (volitelně) Open Mic hodnocení timingu
 
 ## Fáze 8 – Bonus: mobil

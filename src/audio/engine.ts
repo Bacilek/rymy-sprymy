@@ -64,6 +64,20 @@ class BeatEngine {
     return ctx;
   }
 
+  /** Send the (post-compressor) beat into another node, e.g. a recording mix */
+  tapBeat(node: AudioNode) {
+    this.ensure();
+    this.comp.connect(node);
+  }
+
+  untapBeat(node: AudioNode) {
+    try {
+      this.comp.disconnect(node);
+    } catch {
+      /* not connected */
+    }
+  }
+
   setVolume(v: number) {
     this.volume = v;
     if (this.ctx) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
