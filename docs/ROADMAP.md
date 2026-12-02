@@ -5,29 +5,29 @@
 - [x] GitHub repo (veřejné), GitHub Pages přes Actions
 
 ## Fáze 2 – Audio
-- [ ] Web Audio engine s lookahead schedulerem
-- [ ] 6–10 syntetizovaných beatů (75–170 BPM)
-- [ ] Náhled beatu
+- [x] Web Audio engine s lookahead schedulerem
+- [x] 6–10 syntetizovaných beatů (75–170 BPM)
+- [x] Náhled beatu
 
 ## Fáze 3 – Herní deska
-- [ ] 4 políčka + skákající míček synchronizovaný s audiem
-- [ ] Řádky taktů, cílové slovo na době 4, posun po taktech
-- [ ] Count-in (1 takt)
+- [x] 4 políčka + skákající míček synchronizovaný s audiem
+- [x] Řádky taktů, cílové slovo na době 4, posun po taktech
+- [x] Count-in (1 takt)
 
 ## Fáze 4 – Slova
-- [ ] Balíčky: Základní, Silvestr/party, 18+, Těžký (zapínatelné)
-- [ ] Schémata AABB / ABAB / AAAA / ABBA
-- [ ] Zobrazení slov: všechna / první ze skupiny / žádná
-- [ ] Délka 8 / 16 / 32 / 64 taktů
+- [x] Balíčky: Základní, Silvestr/party, 18+, Těžký (zapínatelné)
+- [x] Schémata AABB / ABAB / AAAA / ABBA
+- [x] Zobrazení slov: všechna / první ze skupiny / žádná
+- [x] Délka 8 / 16 / 32 / 64 taktů
 
 ## Fáze 5 – UI jako originál
-- [ ] Tmavý studiový vzhled, štítky VELKÝMI písmeny, tučná kurzíva slov
-- [ ] Panel nastavení + plné nastavení
-- [ ] Statistiky, Nová slova, Sdílet (URL se seedem)
+- [x] Tmavý studiový vzhled, štítky VELKÝMI písmeny, tučná kurzíva slov
+- [x] Panel nastavení + plné nastavení
+- [x] Statistiky, Nová slova, Sdílet (URL se seedem)
 
 ## Fáze 6 – Party režim
-- [ ] Jména hráčů, střídání po N taktech
-- [ ] Režim projektor / celá obrazovka
+- [x] Jména hráčů, střídání po N taktech
+- [x] Režim projektor / celá obrazovka
 
 ## Fáze 7 – Bonus: mikrofon & nahrávání
 - [ ] Výběr vstupního zařízení
