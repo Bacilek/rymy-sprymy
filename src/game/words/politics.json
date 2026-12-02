@@ -1,0 +1,19 @@
+{
+  "id": "politics",
+  "name": "Politika",
+  "description": "Volby, vláda a slavné tváře.",
+  "emoji": "🗳️",
+  "adult": false,
+  "defaultOn": false,
+  "groups": [
+    { "words": ["Okamura", "diktatura", "procedura", "partitura"] },
+    { "words": ["Trump", "tramp"] },
+    { "words": ["Biden", "týden", "jeden"] },
+    { "words": ["koalice", "opozice", "pozice"] },
+    { "words": ["demokracie", "byrokracie", "teokracie"] },
+    { "words": ["senátor", "diktátor", "kurátor"] },
+    { "words": ["hlasování", "plánování", "kupování", "malování"] },
+    { "words": ["ministr", "registr"] },
+    { "words": ["lež", "jež", "věž", "též"] }
+  ]
+}

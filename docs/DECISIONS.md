@@ -21,3 +21,6 @@
 - Skupina = jeden společný rým se stejným počtem slabik; jména jen v 1. pádě; žádné fráze.
 - Minimum skupiny sníženo na 2 slova; generátor vybírá pro písmeno schématu skupinu s dostatkem slov (AAAA → 4+).
 - Nový balíček `slavkov` (jména a inside jokes), výchozí vypnutý – kvůli veřejnému webu.
+
+## 2026-12-02 – Jména
+- Jména se rýmují s běžnými slovy, ne s dalšími jmény (kromě jmen, která uživatel sám zadal). Nový balíček `politics` (Okamura, Trump, Biden).

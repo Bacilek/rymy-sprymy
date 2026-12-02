@@ -3,6 +3,7 @@ import party from './words/party.json';
 import hard from './words/hard.json';
 import adult from './words/adult.json';
 import slavkov from './words/slavkov.json';
+import politics from './words/politics.json';
 
 export interface WordPack {
   id: string;
@@ -15,7 +16,7 @@ export interface WordPack {
 }
 
 // Add new packs here (see docs/WORDS.md)
-export const PACKS: WordPack[] = [basic, party, hard, slavkov, adult];
+export const PACKS: WordPack[] = [basic, party, hard, politics, slavkov, adult];
 
 /** old (Czech) pack ids → current ids, so saved settings and old share links keep working */
 const LEGACY_IDS: Record<string, string> = { zakladni: 'basic', silvestr: 'party', tezky: 'hard', dospeli: 'adult' };

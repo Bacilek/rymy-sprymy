@@ -28,6 +28,9 @@ Balíčky jsou v `src/game/words/<id>.json` a registrují se v `src/game/packs.t
 ## Pravidla pro rýmy
 - **Stejný počet slabik** ve skupině (most/kost ≠ radost/mladost → dvě skupiny).
 - **Jména jen v 1. pádě** (Hanka ano, Hanky ne). Žádné fráze („ve dveřích“) ani nesmysly.
+- **Jméno nerýmuj s jiným jménem**, pokud to jde – patří k němu běžná slova (Terka → dcerka). Jiná jména jen ta, která uživatel sám napsal (Mája, Pája, Kája).
+- Hlídej, aby po mazání nezůstala skupina s jedním slovem (`npm run check` to zastaví).
+- Víc zapnutých balíčků = skupiny ze všech se zamíchají dohromady.
 - Rýmuje se konec slova od poslední přízvučné části: obvykle poslední 1–2 slabiky (-ost, -ání, -ička, -ovat).
 - Preferuj podstatná jména a slovesa v základním tvaru, která se dají snadno použít ve větě.
 - Vyhni se slovům, která se rýmují jen „na oko“ (stejný pravopis, jiná výslovnost), a pozor na i/y: rýmuje se zvuk, ne písmeno.
