@@ -193,8 +193,8 @@ export default function App() {
           <button className="btn ghost" onClick={() => setModal('help')}>
             Nápověda
           </button>
-          <button className="btn ghost" onClick={() => setModal('setup')}>
-            Nastavení
+          <button className="btn ghost" onClick={() => setModal('setup')} disabled={playing}>
+            ⚙ Nastavení
           </button>
           <button className="btn ghost" onClick={share}>
             Sdílet
@@ -266,17 +266,13 @@ export default function App() {
             <button className="btn" onClick={freshWords} disabled={playing}>
               🔀 Nová slova
             </button>
-            <button className="btn" onClick={() => setModal('setup')} disabled={playing}>
-              ⚙ Upravit
-            </button>
           </div>
         </div>
 
         <aside className="side">
           <div className="card">
-            <div className="eyebrow">Nastavení session</div>
-            <h3>Udělej si to po svém</h3>
-            <dl className="setup-rows" onClick={() => !playing && setModal('setup')}>
+            <div className="eyebrow">Aktuální hra</div>
+            <dl className="setup-rows">
               <dt>Slova</dt>
               <dd>
                 {packNames} <small>({wordCount})</small>
@@ -298,9 +294,6 @@ export default function App() {
                 </>
               )}
             </dl>
-            <button className="link" onClick={() => setModal('setup')} disabled={playing}>
-              Celé nastavení →
-            </button>
           </div>
 
           <div className="card crate">

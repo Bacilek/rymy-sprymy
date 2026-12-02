@@ -12,6 +12,7 @@ _Aktualizuj po každém kroku._
 - Fáze 5: UI (tmavé studio), nastavení (modal), bedna s beaty, statistiky, sdílení přes URL (`?s=&p=&sch=&len=&beat=&show=`).
 - Fáze 6: Párty režim (jména, střídání po N taktech, upozornění takt předem), velký režim pro projektor, fullscreen, klávesy (mezerník/N/F/S).
 - Úpravy po testu: konec hry už neopakuje poslední slovo (míček zaparkuje na 4), další takty jako dlaždice ve stejné mřížce jako aktivní řada, +5 pomalých beatů (72, 80, 82, 88, 90 BPM), bedna seřazená podle tempa (celkem 13 beatů).
+- Nastavení jen na jednom místě: tlačítko ⚙ Nastavení v hlavičce (odstraněno „⚙ Upravit“ pod deskou a „Celé nastavení →“ v kartě; karta je jen přehled „Aktuální hra“).
 - Fáze 7: nahrávání (`src/audio/recorder.ts`, `src/components/MicSetup.tsx`) – výběr mikrofonu, měřák hlasitosti, zesílení, mix hlas+beat → webm/m4a, přehrání a stažení v kartě Nahrávky (jen v paměti, po reloadu zmizí).
 - Logika generování otestovaná přes Vite SSR (deterministická, žádná chybějící slova).
 

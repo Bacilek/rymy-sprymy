@@ -24,3 +24,6 @@
 
 ## 2026-12-02 – Jména
 - Jména se rýmují s běžnými slovy, ne s dalšími jmény (kromě jmen, která uživatel sám zadal). Nový balíček `politics` (Okamura, Trump, Biden).
+
+## 2026-12-02 – Nastavení jen na jednom místě
+Uživateli vadilo, že nastavení šlo otevřít ze 3 míst. Zůstává jen tlačítko ⚙ Nastavení v hlavičce (+ klávesa S). Karta v boku je jen přehled aktuální hry, není klikací.

@@ -499,7 +499,6 @@ button:disabled {
   grid-template-columns: auto 1fr;
   gap: 8px 14px;
   margin: 0;
-  cursor: pointer;
 }
 .setup-rows dt {
   font-size: 11px;
