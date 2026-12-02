@@ -28,6 +28,7 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
   const ballRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const curRef = useRef(cur);
+  const totalBars = bars.length;
 
   useEffect(() => {
     if (!playing) {
@@ -58,6 +59,12 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
         return;
       }
       const gameBar = pos.bar - countInBars;
+      if (gameBar >= totalBars) {
+        // song is over (final crash ringing out): park the ball on the last tile
+        ball.style.transform = `translate(${centers[3]}px, 0px)`;
+        ball.classList.remove('squash');
+        return;
+      }
       if (gameBar !== curRef.current) {
         curRef.current = gameBar;
         setCur(gameBar);
@@ -86,7 +93,7 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [playing, countInBars, onBarChange]);
+  }, [playing, countInBars, onBarChange, totalBars]);
 
   const counting = playing && cur < 0;
   const bar = counting ? null : bars[Math.max(0, Math.min(cur, bars.length - 1))];
@@ -158,11 +165,14 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
           const pl = playerFor(b.index, players, barsPerTurn);
           return (
             <div className="row" key={b.index} style={{ '--rc': rhymeColor(b.rhymeId) } as React.CSSProperties}>
-              <span className="row-num">{b.index + 1}</span>
-              {players.length > 0 && <span className="row-player">{pl}</span>}
-              <span className="row-dots">· · ·</span>
-              <span className="letter">{b.letter}</span>
-              <span className={'chip' + (l.hidden ? ' hidden-word' : '')}>{l.text}</span>
+              <div className="mini">
+                <span className="row-num">{b.index + 1}</span>
+              </div>
+              <div className="mini span2">{players.length > 0 && <span className="row-player">{pl}</span>}</div>
+              <div className="mini target">
+                <span className="letter">{b.letter}</span>
+                <span className={'mini-word' + (l.hidden ? ' hidden-word' : '')}>{l.text}</span>
+              </div>
             </div>
           );
         })}

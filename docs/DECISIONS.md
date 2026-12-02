@@ -7,3 +7,8 @@
 - **2026-12-02 – Repo:** veřejné `Bacilek/rymy-sprymy`, název hry „Rýmy-Šprýmy“, hosting GitHub Pages.
 - **2026-12-02 – Balíčky:** Základní, Silvestr/party, 18+ (výchozí vypnuto), Těžký; všechny zapínatelné, formát připravený na další balíčky.
 - **2026-12-02 – Party místo Open Mic:** prioritou je střídání hráčů a velké písmo na projektor; měření timingu z mikrofonu jen jako případný bonus.
+
+## 2026-12-02 – Deska a beaty po prvním testu
+- Další takty se kreslí jako dlaždice ve stejné mřížce (`--lane-cols`) jako aktivní řada → slova jsou zarovnaná pod sebou.
+- Po posledním taktu (doznívání crashe) se deska už neaktualizuje – dřív přetekla na takt N+1 a ukázala stejné slovo znovu.
+- Přidáno 5 beatů v pásmu 72–90 BPM (uživatel chce víc pomalých); `BEATS` je řazený podle BPM.

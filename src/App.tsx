@@ -12,7 +12,7 @@ import { loadSettings, loadStats, saveSettings, saveStats, shareUrl, type Settin
 
 type Phase = 'idle' | 'playing' | 'done';
 
-const QUICK_BEATS = ['chill85', 'boombap94', 'party124', 'trap140'];
+const QUICK_BEATS = ['jazz80', 'chill85', 'boombap94', 'party124'];
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
