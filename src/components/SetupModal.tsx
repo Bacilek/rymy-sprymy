@@ -6,13 +6,26 @@ import type { Settings } from '../game/settings';
 import MicSetup from './MicSetup';
 import Modal from './Modal';
 
+export type SetupTab = 'words' | 'beat' | 'players' | 'sound';
+const TABS: { id: SetupTab; label: string }[] = [
+  { id: 'words', label: '📝 Slova' },
+  { id: 'beat', label: '🥁 Beat' },
+  { id: 'players', label: '🎉 Hráči' },
+  { id: 'sound', label: '🎙 Zvuk' },
+];
+
 interface Props {
   settings: Settings;
+  initialTab: SetupTab;
+  previewing: boolean;
+  onPlay: () => void;
+  onStop: () => void;
   onChange: (patch: Partial<Settings>) => void;
   onClose: () => void;
 }
 
-export default function SetupModal({ settings: s, onChange, onClose }: Props) {
+export default function SetupModal({ settings: s, initialTab, previewing, onPlay, onStop, onChange, onClose }: Props) {
+  const [tab, setTab] = useState(initialTab);
   const [playersText, setPlayersText] = useState(s.players.join('\n'));
 
   const togglePack = (id: string) => {
@@ -33,6 +46,16 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
 
   return (
     <Modal title="Nastavení hry" onClose={onClose}>
+      <div className="tabs" role="tablist">
+        {TABS.map((t) => (
+          <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)} role="tab" aria-selected={tab === t.id}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'words' && (
+        <>
       <h3 className="eyebrow">Balíčky slov</h3>
       <div className="packs">
         {PACKS.map((p) => {
@@ -81,26 +104,62 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
         ))}
       </div>
 
-      <h3 className="eyebrow">Beat</h3>
-      <div className="beat-list">
-        {BEATS.map((b) => (
-          <button key={b.id} className={'beat-item' + (s.beatId === b.id ? ' on' : '')} onClick={() => onChange({ beatId: b.id })}>
-            <b>{b.name}</b>
-            <small>
-              {b.bpm} BPM · {b.style} · {ENERGY_LABEL[b.energy]}
-            </small>
-          </button>
-        ))}
-      </div>
+        </>
+      )}
 
-      <h3 className="eyebrow">Párty – hráči</h3>
+      {tab === 'beat' && (
+        <>
+          <p className="hint">Klikni na beat a hned ho uslyšíš. Dalším klikem ho zastavíš.</p>
+          <div className="beat-list">
+            {BEATS.map((b) => {
+              const on = s.beatId === b.id;
+              return (
+                <button
+                  key={b.id}
+                  className={'beat-item' + (on ? ' on' : '')}
+                  onClick={() => {
+                    if (on && previewing) return onStop();
+                    onChange({ beatId: b.id });
+                    onPlay();
+                  }}
+                  aria-pressed={on}
+                >
+                  <b>
+                    {on && previewing ? '■ ' : '▶ '}
+                    {b.name}
+                  </b>
+                  <small>
+                    {b.bpm} BPM · {b.style} · {ENERGY_LABEL[b.energy]}
+                  </small>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {tab === 'players' && (
+        <>
+      <h3 className="eyebrow">Režim</h3>
+      <label className="inline">
+        <input
+          type="checkbox"
+          checked={s.mode === 'party'}
+          onChange={(e) => onChange({ mode: e.target.checked ? 'party' : 'practice' })}
+        />
+        Párty – hráči se střídají
+      </label>
+      <h3 className="eyebrow">Hráči</h3>
       <p className="hint">Jedno jméno na řádek (nebo oddělené čárkou). V režimu Párty se hráči střídají.</p>
       <textarea
         className="players"
         rows={4}
         value={playersText}
         placeholder={'Petr\nJana\nTonda'}
-        onChange={(e) => savePlayers(e.target.value)}
+        onChange={(e) => {
+          savePlayers(e.target.value);
+          if (e.target.value.trim() && s.mode !== 'party') onChange({ mode: 'party' });
+        }}
       />
       <label className="inline">
         Střídat po
@@ -113,7 +172,11 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
         </select>
         taktech
       </label>
+        </>
+      )}
 
+      {tab === 'sound' && (
+        <>
       <h3 className="eyebrow">Mikrofon & nahrávání</h3>
       <MicSetup settings={s} onChange={onChange} />
 
@@ -137,6 +200,9 @@ export default function SetupModal({ settings: s, onChange, onClose }: Props) {
           onChange={(e) => onChange({ volume: Number(e.target.value) })}
         />
       </label>
+
+        </>
+      )}
 
       <button className="btn primary full" onClick={onClose}>
         Hotovo

@@ -30,3 +30,6 @@ Uživateli vadilo, že nastavení šlo otevřít ze 3 míst. Zůstává jen tla�
 
 ## 2026-12-02 – Beaty v2
 Uživatel: beaty zněly odbytě, každý takt stejný, Deštivá Praha nesedí. Příčina: basa/akordy v pevných půltónech (tóny mimo stupnici, VI. stupeň jako moll). Nově: `scale` + akordy a basa jako stupně stupnice; patterny mohou být pole (takt N = arr[N % len]); engine dělá aranžmá (A/B půlky, fill, drop, crash). Id beatů zachována kvůli sdíleným URL.
+
+## 2026-12-27 – Nastavení v záložkách
+Jeden modal se záložkami místo dlouhého seznamu. Start/Stop je přilepený dole na všech šířkách (na notebooku 1280×800 byl pod okrajem).

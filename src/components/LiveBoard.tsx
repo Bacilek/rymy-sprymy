@@ -17,6 +17,9 @@ interface Props {
 
 const UPCOMING = 4;
 
+/** lets CSS shrink long words so they don't break in the middle */
+const fit = (text: string) => ({ '--len': Math.max(5, text.length) }) as React.CSSProperties;
+
 export function playerFor(bar: number, players: string[], barsPerTurn: number) {
   if (players.length === 0 || bar < 0) return null;
   return players[Math.floor(bar / barsPerTurn) % players.length];
@@ -28,6 +31,7 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
   const ballRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<(HTMLDivElement | null)[]>([]);
   const curRef = useRef(cur);
+  const countRef = useRef<HTMLSpanElement>(null);
   const totalBars = bars.length;
 
   useEffect(() => {
@@ -70,11 +74,13 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
         setCur(gameBar);
         onBarChange?.(gameBar);
       }
+      if (gameBar < 0 && countRef.current) countRef.current.textContent = String(pos.beat + 1);
       const from = centers[pos.beat];
       const to = centers[(pos.beat + 1) % 4];
       const p = pos.phase;
       const x = from + (to - from) * p;
-      const h = Math.min(140, laneBox.height * 0.75);
+      // peak stays inside the free space above the tiles (never over the labels)
+      const h = Math.max(20, laneBox.height - (cellRefs.current[0]?.offsetHeight ?? 0) - ball.offsetHeight);
       const y = -h * 4 * p * (1 - p);
       ball.style.transform = `translate(${x}px, ${y}px)`;
       ball.classList.toggle('squash', p < 0.08 || p > 0.97);
@@ -121,6 +127,10 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
         )}
       </div>
 
+      <div className="progress" aria-hidden="true">
+        <div style={{ width: playing && cur >= 0 ? `${((cur + 1) / bars.length) * 100}%` : '0%' }} />
+      </div>
+
       <div className="lane-labels">
         <span>Skládej verš</span>
         <span className="land">
@@ -141,12 +151,18 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
             {i < 3 && <span className="beat-num">{i + 1}</span>}
             {i === 3 &&
               (counting ? (
-                <span className="word muted">4</span>
+                <span className="word count" ref={countRef}>
+                  1
+                </span>
               ) : (
                 bar && (
                   <>
                     <span className="letter">{bar.letter}</span>
-                    <span key={cur} className={'word pop' + (label!.hidden ? ' hidden-word' : '')}>
+                    <span
+                      key={cur}
+                      className={'word pop' + (label!.hidden ? ' hidden-word' : '')}
+                      style={fit(label!.text)}
+                    >
                       {label!.text}
                     </span>
                   </>
@@ -171,7 +187,9 @@ export default function LiveBoard({ bars, display, playing, countInBars, players
               <div className="mini span2">{players.length > 0 && <span className="row-player">{pl}</span>}</div>
               <div className="mini target">
                 <span className="letter">{b.letter}</span>
-                <span className={'mini-word' + (l.hidden ? ' hidden-word' : '')}>{l.text}</span>
+                <span className={'mini-word' + (l.hidden ? ' hidden-word' : '')} style={fit(l.text)}>
+                  {l.text}
+                </span>
               </div>
             </div>
           );

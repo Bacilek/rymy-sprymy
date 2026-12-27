@@ -17,14 +17,19 @@ _Aktualizuj po každém kroku._
 - Fáze 7: nahrávání (`src/audio/recorder.ts`, `src/components/MicSetup.tsx`) – výběr mikrofonu, měřák hlasitosti, zesílení, mix hlas+beat → webm/m4a, přehrání a stažení v kartě Nahrávky (jen v paměti, po reloadu zmizí).
 - Logika generování otestovaná přes Vite SSR (deterministická, žádná chybějící slova).
 
+- Ovládání a opravy (2026-12-27): nastavení v záložkách (Slova/Beat/Hráči/Zvuk), beat se přehraje klikem; Start/Stop vždy na obrazovce; posuvník hlasitosti; ukazatel průběhu; odpočet 1–4; dlouhá slova se zmenší; displej během kola nezhasne; Esc stop/zavřít.
+- Opravené chyby: S/změna režimu během hry, dvojité spuštění mezerníkem, Ctrl+F/N/S spouštělo zkratky, posuvník zesílení znovu otevíral mikrofon, možné „—“ místo slova při překryvu balíčků, pád při zablokovaném localStorage.
+- Vizuálně ověřeno v headless Chrome (desktop 1280×800, mobil 390×780), bez chyb v konzoli.
+
 ## Rozpracováno
 - (nic – fáze 7 hotová, Open Mic hodnocení timingu jen na přání)
 
 ## Další kroky
-- Uživatel má otestovat vizuál a zvuk v prohlížeči (Claude in Chrome nebyl připojený, port 5173 byl obsazený jiným procesem).
+- Uživatel má otestovat zvuk a mikrofon na skutečném zařízení (hlavně mobil).
+- Návrhy k rozhodnutí: PWA (offline + ikona na plochu), bodování hlasováním v Párty, vlastní slova v apce, tap tempo / posun BPM.
 - Uživatel projde slova a nová přání píše do `src/game/words/include.md` (Claude je zapracuje, nenalezené nechá zakomentované).
 - V include.md zůstaly bez rýmu: rododendron, mrskůt, Vojta, Malý pívo.
 - Fáze 8: PWA / mobil.
 
 ## Známé problémy / poznámky
-- Vizuální test v prohlížeči zatím neproběhl.
+- Na iPhonu nejde celá obrazovka (tlačítko se skryje).

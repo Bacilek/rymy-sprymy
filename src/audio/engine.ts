@@ -73,6 +73,8 @@ class BeatEngine {
   private lastBassHz = 0;
   private lastBassEnd = 0;
   private lastLeadHz = 0;
+  /** bumped by every stop(), so a start() still waiting for resume() can bail out */
+  private run = 0;
 
   ensure(): AudioContext {
     if (this.ctx) return this.ctx;
@@ -135,8 +137,10 @@ class BeatEngine {
 
   async start(beat: Beat, opts: StartOptions) {
     this.stop();
+    const run = this.run;
     const ctx = this.ensure();
     if (ctx.state !== 'running') await ctx.resume();
+    if (run !== this.run) return;
     this.beat = beat;
     this.opts = opts;
     this.startTime = ctx.currentTime + 0.12;
@@ -149,6 +153,7 @@ class BeatEngine {
   }
 
   stop() {
+    this.run++;
     if (this.timer !== null) window.clearInterval(this.timer);
     if (this.endTimer !== null) window.clearTimeout(this.endTimer);
     this.timer = null;

@@ -4,7 +4,7 @@ import { engine } from './audio/engine';
 import { recorder, type Recording } from './audio/recorder';
 import HelpModal from './components/HelpModal';
 import LiveBoard from './components/LiveBoard';
-import SetupModal from './components/SetupModal';
+import SetupModal, { type SetupTab } from './components/SetupModal';
 import { PACKS } from './game/packs';
 import { randomSeed } from './game/rng';
 import { DISPLAYS, generateBars } from './game/scheme';
@@ -19,10 +19,12 @@ export default function App() {
   const [stats, setStats] = useState(loadStats);
   const [phase, setPhase] = useState<Phase>('idle');
   const [previewing, setPreviewing] = useState(false);
-  const [modal, setModal] = useState<'setup' | 'help' | null>(null);
+  const [modal, setModal] = useState<SetupTab | 'help' | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [recordings, setRecordings] = useState<Recording[]>([]);
   const barRef = useRef(0);
+  const startingRef = useRef(false);
+  const toastTimer = useRef(0);
 
   const beat = getBeat(settings.beatId);
   const bars = useMemo(
@@ -42,15 +44,18 @@ export default function App() {
 
   useEffect(() => engine.setVolume(settings.volume), [settings.volume]);
 
-  // remove share params from the address bar once loaded
-  useEffect(() => {
-    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
-  const showToast = (msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast(null), 2200);
-  };
+  // remove share params from the address bar once loaded
+  useEffect(() => {
+    if (!window.location.search) return;
+    if (new URLSearchParams(window.location.search).has('s')) showToast('Načtena sdílená hra – stejná slova i beat 🤝');
+    window.history.replaceState(null, '', window.location.pathname);
+  }, [showToast]);
 
   const recordBars = useCallback((played: number, finished: boolean) => {
     if (played <= 0) return;
@@ -73,6 +78,9 @@ export default function App() {
   }, [beat.name]);
 
   const start = useCallback(async () => {
+    if (startingRef.current) return; // the mic prompt may still be open
+    startingRef.current = true;
+    void engine.ensure().resume();
     setPreviewing(false);
     engine.stop();
     barRef.current = 0;
@@ -84,6 +92,7 @@ export default function App() {
       }
     }
     setPhase('playing');
+    startingRef.current = false;
     await engine.start(beat, {
       countInBars,
       bars: settings.length,
@@ -93,7 +102,7 @@ export default function App() {
         void finishRecording();
       },
     });
-  }, [beat, countInBars, settings.length, settings.record, settings.micId, settings.micBoost, recordBars, finishRecording]);
+  }, [beat, countInBars, settings.length, settings.record, settings.micId, settings.micBoost, recordBars, finishRecording, showToast]);
 
   const stop = useCallback(() => {
     engine.stop();
@@ -109,22 +118,51 @@ export default function App() {
     setPhase('idle');
   }, [phase, update]);
 
-  const togglePreview = async () => {
-    if (previewing) {
-      engine.stop();
-      setPreviewing(false);
-      return;
-    }
-    if (phase === 'playing') return;
-    setPreviewing(true);
-    await engine.start(beat, { countInBars: 0, bars: Infinity });
+  const stopPreview = () => {
+    if (!previewing) return;
+    engine.stop();
+    setPreviewing(false);
   };
 
-  // restart the preview when the beat changes
+  const playPreview = () => {
+    if (phase === 'playing') return;
+    void engine.ensure().resume(); // must happen inside the click (iOS)
+    setPreviewing(true);
+  };
+
+  // (re)start the preview when it is switched on or the beat changes
   useEffect(() => {
     if (previewing) void engine.start(beat, { countInBars: 0, bars: Infinity });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [beat.id]);
+  }, [previewing, beat]);
+
+  const closeModal = () => {
+    stopPreview();
+    setModal(null);
+  };
+
+  // keep the screen on while a round runs (phone on the table, projector)
+  useEffect(() => {
+    if (phase !== 'playing' || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | null = null;
+    let over = false;
+    const acquire = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const l = await navigator.wakeLock.request('screen');
+        if (over) void l.release();
+        else lock = l;
+      } catch {
+        /* battery saver etc. */
+      }
+    };
+    void acquire();
+    document.addEventListener('visibilitychange', acquire);
+    return () => {
+      over = true;
+      document.removeEventListener('visibilitychange', acquire);
+      void lock?.release();
+    };
+  }, [phase]);
 
   const share = async () => {
     const url = shareUrl(settings);
@@ -152,19 +190,30 @@ export default function App() {
   // keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (modal) return;
+      if (modal || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.code === 'Space') {
         e.preventDefault();
         if (phase === 'playing') stop();
         else void start();
+      } else if (e.key === 'Escape') {
+        if (phase === 'playing') stop();
+        else setPhase('idle');
       } else if (e.key === 'n' || e.key === 'N') freshWords();
       else if (e.key === 'f' || e.key === 'F') fullscreen();
-      else if (e.key === 's' || e.key === 'S') setModal('setup');
+      else if ((e.key === 's' || e.key === 'S') && phase !== 'playing') setModal('words');
+    };
+    // a focused button would otherwise also "click" on space release
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (!modal && e.code === 'Space' && (e.target as HTMLElement).tagName === 'BUTTON') e.preventDefault();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+    };
   }, [modal, phase, start, stop, freshWords]);
 
   const onBarChange = useCallback((b: number) => {
@@ -193,7 +242,7 @@ export default function App() {
           <button className="btn ghost" onClick={() => setModal('help')}>
             Nápověda
           </button>
-          <button className="btn ghost" onClick={() => setModal('setup')} disabled={playing}>
+          <button className="btn ghost" onClick={() => setModal('words')} disabled={playing}>
             ⚙ Nastavení
           </button>
           <button className="btn ghost" onClick={share}>
@@ -203,12 +252,16 @@ export default function App() {
             className={'btn ghost' + (settings.big ? ' active' : '')}
             onClick={() => update({ big: !settings.big })}
             title="Velký režim pro projektor / TV"
+            aria-label="Velký režim"
+            aria-pressed={settings.big}
           >
             📺
           </button>
-          <button className="btn ghost" onClick={fullscreen} title="Celá obrazovka (F)">
-            ⛶
-          </button>
+          {document.fullscreenEnabled && (
+            <button className="btn ghost" onClick={fullscreen} title="Celá obrazovka (F)" aria-label="Celá obrazovka">
+              ⛶
+            </button>
+          )}
         </nav>
       </header>
 
@@ -220,6 +273,7 @@ export default function App() {
           <button
             className={settings.mode === 'practice' ? 'on' : ''}
             onClick={() => update({ mode: 'practice' })}
+            disabled={playing}
             role="tab"
             aria-selected={settings.mode === 'practice'}
           >
@@ -230,8 +284,9 @@ export default function App() {
             className={settings.mode === 'party' ? 'on' : ''}
             onClick={() => {
               update({ mode: 'party' });
-              if (settings.players.length === 0) setModal('setup');
+              if (settings.players.length === 0) setModal('players');
             }}
+            disabled={playing}
             role="tab"
             aria-selected={settings.mode === 'party'}
           >
@@ -266,7 +321,24 @@ export default function App() {
             <button className="btn" onClick={freshWords} disabled={playing}>
               🔀 Nová slova
             </button>
+            <label className="volume">
+              <span aria-hidden="true">🔊</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={settings.volume}
+                onChange={(e) => update({ volume: Number(e.target.value) })}
+                // keep space = start/stop after dragging
+                onPointerUp={(e) => e.currentTarget.blur()}
+                aria-label="Hlasitost"
+              />
+            </label>
           </div>
+          <p className="keys-hint">
+            <kbd>Mezerník</kbd> start / stop · <kbd>N</kbd> nová slova · <kbd>F</kbd> celá obrazovka
+          </p>
         </div>
 
         <aside className="side">
@@ -301,7 +373,7 @@ export default function App() {
             <div className="beat-card">
               <button
                 className={'play-preview' + (previewing ? ' on' : '')}
-                onClick={togglePreview}
+                onClick={previewing ? stopPreview : playPreview}
                 disabled={playing}
                 aria-label="Náhled beatu"
               >
@@ -326,7 +398,7 @@ export default function App() {
                   {b.style} {b.bpm}
                 </button>
               ))}
-              <button className="chip-btn" onClick={() => setModal('setup')} disabled={playing}>
+              <button className="chip-btn" onClick={() => setModal('beat')} disabled={playing}>
                 Všech {BEATS.length} →
               </button>
             </div>
@@ -398,8 +470,18 @@ export default function App() {
         </div>
       )}
 
-      {modal === 'setup' && <SetupModal settings={settings} onChange={update} onClose={() => setModal(null)} />}
-      {modal === 'help' && <HelpModal onClose={() => setModal(null)} />}
+      {modal && modal !== 'help' && (
+        <SetupModal
+          settings={settings}
+          initialTab={modal}
+          previewing={previewing}
+          onPlay={playPreview}
+          onStop={stopPreview}
+          onChange={update}
+          onClose={closeModal}
+        />
+      )}
+      {modal === 'help' && <HelpModal onClose={closeModal} />}
       {toast && <div className="toast">{toast}</div>}
 
       <footer className="foot">Rýmy-Šprýmy · beaty generované v prohlížeči · nic se nenahrává bez tvého svolení</footer>

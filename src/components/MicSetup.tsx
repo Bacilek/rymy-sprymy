@@ -13,6 +13,9 @@ export default function MicSetup({ settings: s, onChange }: Props) {
   const [level, setLevel] = useState(0);
   const supported = typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
   const meterCtx = useRef<AudioContext | null>(null);
+  // read through a ref so dragging the slider doesn't reopen the microphone
+  const boost = useRef(s.micBoost);
+  boost.current = s.micBoost;
 
   const refresh = async () => {
     try {
@@ -47,6 +50,7 @@ export default function MicSetup({ settings: s, onChange }: Props) {
     (async () => {
       try {
         stream = await openMic(s.micId || undefined);
+        setError(null);
         if (cancelled) return stream.getTracks().forEach((t) => t.stop());
         void refresh();
         const ctx = new AudioContext();
@@ -60,7 +64,7 @@ export default function MicSetup({ settings: s, onChange }: Props) {
           an.getFloatTimeDomainData(buf);
           let peak = 0;
           for (const v of buf) peak = Math.max(peak, Math.abs(v));
-          setLevel(Math.min(1, peak * s.micBoost));
+          setLevel(Math.min(1, peak * boost.current));
           raf = requestAnimationFrame(tick);
         };
         tick();
@@ -75,7 +79,7 @@ export default function MicSetup({ settings: s, onChange }: Props) {
       void meterCtx.current?.close();
       meterCtx.current = null;
     };
-  }, [s.record, s.micId, s.micBoost, supported]);
+  }, [s.record, s.micId, supported]);
 
   if (!supported) return <p className="hint">Tenhle prohlížeč neumí nahrávat zvuk.</p>;
 

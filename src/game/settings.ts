@@ -73,8 +73,17 @@ export function loadSettings(): Settings {
   return sanitize({ ...stored, seed: randomSeed(), ...fromUrl });
 }
 
+/** storage can be full or blocked (private mode) – the game must keep working */
+function store(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* ignore */
+  }
+}
+
 export function saveSettings(s: Settings) {
-  localStorage.setItem(KEY, JSON.stringify(s));
+  store(KEY, s);
 }
 
 // ---------- sharing ----------
@@ -119,5 +128,5 @@ export function loadStats(): Stats {
 }
 
 export function saveStats(s: Stats) {
-  localStorage.setItem(STATS_KEY, JSON.stringify(s));
+  store(STATS_KEY, s);
 }

@@ -38,14 +38,16 @@ export function generateBars(packIds: string[], scheme: Scheme, length: number, 
 
   let deck: string[][] = [];
   /** next group from the shuffled deck that has at least `size` words (pairs only fit AABB/ABAB/ABBA) */
-  const nextGroup = (exclude: string[][], size: number) => {
+  const nextGroup = (exclude: string[][], size: number, used: Set<string>) => {
+    // words already on the block don't count (packs may overlap)
+    const fits = (g: string[]) => !exclude.includes(g) && g.filter((w) => !used.has(w.toLowerCase())).length >= size;
     for (let tries = 0; tries < 2; tries++) {
       if (deck.length === 0) deck = shuffle(pool, rnd);
-      const idx = deck.findIndex((g) => !exclude.includes(g) && g.length >= size);
+      const idx = deck.findIndex(fits);
       if (idx >= 0) return deck.splice(idx, 1)[0];
       deck = [];
     }
-    const big = pool.filter((g) => g.length >= size && !exclude.includes(g));
+    const big = pool.filter(fits);
     if (big.length) return big[Math.floor(rnd() * big.length)];
     return pool.reduce((a, b) => (b.length > a.length ? b : a));
   };
@@ -59,7 +61,7 @@ export function generateBars(packIds: string[], scheme: Scheme, length: number, 
     const ids: Record<string, number> = {};
     const used = new Set<string>();
     for (const l of letters) {
-      const g = nextGroup(chosen, scheme.split(l).length - 1);
+      const g = nextGroup(chosen, scheme.split(l).length - 1, used);
       chosen.push(g);
       // avoid repeating a word already used in this block (packs may overlap)
       words[l] = shuffle(g, rnd).filter((w) => !used.has(w.toLowerCase()));
