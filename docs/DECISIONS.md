@@ -33,3 +33,6 @@ Uživatel: beaty zněly odbytě, každý takt stejný, Deštivá Praha nesedí. 
 
 ## 2026-12-27 – Nastavení v záložkách
 Jeden modal se záložkami místo dlouhého seznamu. Start/Stop je přilepený dole na všech šířkách (na notebooku 1280×800 byl pod okrajem).
+
+## 2026-12-27 – Vlastní slova
+Uloženo jako text v nastavení, bez backendu. Slova z odkazu žijí v `sharedWords` (neukládá se), aby nepřepsala vlastní. Limit 1500 znaků kvůli délce URL.

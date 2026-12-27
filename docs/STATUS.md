@@ -21,12 +21,14 @@ _Aktualizuj po každém kroku._
 - Opravené chyby: S/změna režimu během hry, dvojité spuštění mezerníkem, Ctrl+F/N/S spouštělo zkratky, posuvník zesílení znovu otevíral mikrofon, možné „—“ místo slova při překryvu balíčků, pád při zablokovaném localStorage.
 - Vizuálně ověřeno v headless Chrome (desktop 1280×800, mobil 390×780), bez chyb v konzoli.
 
+- Vlastní slova v apce (Nastavení → Slova): řádek = skupina rýmů, ukládá se v prohlížeči, přenáší se v odkazu (`w=`); slova z cizího odkazu nepřepíšou uložená (`src/game/custom.ts`, `CustomWords.tsx`).
+
 ## Rozpracováno
 - (nic – fáze 7 hotová, Open Mic hodnocení timingu jen na přání)
 
 ## Další kroky
 - Uživatel má otestovat zvuk a mikrofon na skutečném zařízení (hlavně mobil).
-- Návrhy k rozhodnutí: PWA (offline + ikona na plochu), bodování hlasováním v Párty, vlastní slova v apce, tap tempo / posun BPM.
+- Návrhy k rozhodnutí: PWA (offline + ikona na plochu), bodování hlasováním v Párty, tap tempo / posun BPM.
 - Uživatel projde slova a nová přání píše do `src/game/words/include.md` (Claude je zapracuje, nenalezené nechá zakomentované).
 - V include.md zůstaly bez rýmu: rododendron, mrskůt, Vojta, Malý pívo.
 - Fáze 8: PWA / mobil.

@@ -1,3 +1,4 @@
+import { CUSTOM_ID } from './custom';
 import { PACKS } from './packs';
 import { hashString, mulberry32, shuffle } from './rng';
 
@@ -30,11 +31,18 @@ export interface Bar {
   rhymeId: number;
 }
 
-export function generateBars(packIds: string[], scheme: Scheme, length: number, seed: string): Bar[] {
+export function generateBars(
+  packIds: string[],
+  scheme: Scheme,
+  length: number,
+  seed: string,
+  custom: string[][] = [],
+): Bar[] {
   const rnd = mulberry32(hashString(seed + '|' + packIds.slice().sort().join(',')));
   let packs = PACKS.filter((p) => packIds.includes(p.id));
-  if (packs.length === 0) packs = [PACKS[0]];
-  const pool = packs.flatMap((p) => p.groups.map((g) => g.words));
+  const own = packIds.includes(CUSTOM_ID) ? custom : [];
+  if (packs.length === 0 && own.length === 0) packs = [PACKS[0]];
+  const pool = [...packs.flatMap((p) => p.groups.map((g) => g.words)), ...own];
 
   let deck: string[][] = [];
   /** next group from the shuffled deck that has at least `size` words (pairs only fit AABB/ABAB/ABBA) */
@@ -49,7 +57,9 @@ export function generateBars(packIds: string[], scheme: Scheme, length: number, 
     }
     const big = pool.filter(fits);
     if (big.length) return big[Math.floor(rnd() * big.length)];
-    return pool.reduce((a, b) => (b.length > a.length ? b : a));
+    // tiny custom-only pool: take the longest group that is still free, words may repeat
+    const free = pool.filter((g) => !exclude.includes(g));
+    return (free.length ? free : pool).reduce((a, b) => (b.length > a.length ? b : a));
   };
 
   const bars: Bar[] = [];
@@ -59,10 +69,12 @@ export function generateBars(packIds: string[], scheme: Scheme, length: number, 
     const chosen: string[][] = [];
     const words: Record<string, string[]> = {};
     const ids: Record<string, number> = {};
+    const groups: Record<string, string[]> = {};
     const used = new Set<string>();
     for (const l of letters) {
       const g = nextGroup(chosen, scheme.split(l).length - 1, used);
       chosen.push(g);
+      groups[l] = g;
       // avoid repeating a word already used in this block (packs may overlap)
       words[l] = shuffle(g, rnd).filter((w) => !used.has(w.toLowerCase()));
       words[l].forEach((w) => used.add(w.toLowerCase()));
@@ -72,7 +84,7 @@ export function generateBars(packIds: string[], scheme: Scheme, length: number, 
     for (let i = 0; i < 4 && block * 4 + i < length; i++) {
       const l = scheme[i];
       const list = words[l];
-      const word = list.shift() ?? '—';
+      const word = list.shift() ?? groups[l][i % groups[l].length];
       const first = !(l in seen);
       if (first) seen[l] = word;
       bars.push({ index: block * 4 + i, word, letter: l, first, anchor: seen[l], rhymeId: ids[l] });

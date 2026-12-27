@@ -42,3 +42,6 @@ Do `src/game/words/include.md` uživatel píše slova, která chce ve hře. Clau
 1. Vytvoř `src/game/words/<id>.json` podle formátu.
 2. Přidej import do `src/game/packs.ts`.
 3. `npm run check`, commit, push.
+
+## Vlastní slova od hráče
+Píšou se přímo v apce (Nastavení → Slova), jeden řádek = skupina, slova oddělená čárkou. Do JSON balíčků se neukládají.

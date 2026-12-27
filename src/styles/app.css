@@ -1062,3 +1062,17 @@ button {
     white-space: nowrap;
   }
 }
+
+.custom-status {
+  margin-top: 6px;
+}
+.custom-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.modal:has(.tabs) .tabs {
+  top: 0;
+}

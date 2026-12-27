@@ -3,6 +3,7 @@ import { BEATS, ENERGY_LABEL } from '../audio/beats';
 import { PACKS, packWordCount } from '../game/packs';
 import { DISPLAYS, LENGTHS, SCHEMES } from '../game/scheme';
 import type { Settings } from '../game/settings';
+import CustomWords from './CustomWords';
 import MicSetup from './MicSetup';
 import Modal from './Modal';
 
@@ -74,6 +75,9 @@ export default function SetupModal({ settings: s, initialTab, previewing, onPlay
           );
         })}
       </div>
+
+      <h3 className="eyebrow">Vlastní slova</h3>
+      <CustomWords settings={s} onChange={onChange} />
 
       <h3 className="eyebrow">Rýmové schéma</h3>
       <div className="seg wrap">

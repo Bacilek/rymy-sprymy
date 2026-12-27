@@ -5,10 +5,11 @@ import { recorder, type Recording } from './audio/recorder';
 import HelpModal from './components/HelpModal';
 import LiveBoard from './components/LiveBoard';
 import SetupModal, { type SetupTab } from './components/SetupModal';
-import { PACKS } from './game/packs';
+import { CUSTOM_ID, parseCustom } from './game/custom';
+import { PACKS, packWordCount } from './game/packs';
 import { randomSeed } from './game/rng';
 import { DISPLAYS, generateBars } from './game/scheme';
-import { loadSettings, loadStats, saveSettings, saveStats, shareUrl, type Settings } from './game/settings';
+import { activeWords, loadSettings, loadStats, saveSettings, saveStats, shareUrl, type Settings } from './game/settings';
 
 type Phase = 'idle' | 'playing' | 'done';
 
@@ -27,9 +28,11 @@ export default function App() {
   const toastTimer = useRef(0);
 
   const beat = getBeat(settings.beatId);
+  const words = activeWords(settings);
+  const custom = useMemo(() => parseCustom(words), [words]);
   const bars = useMemo(
-    () => generateBars(settings.packs, settings.scheme, settings.length, settings.seed),
-    [settings.packs, settings.scheme, settings.length, settings.seed],
+    () => generateBars(settings.packs, settings.scheme, settings.length, settings.seed, custom),
+    [settings.packs, settings.scheme, settings.length, settings.seed, custom],
   );
   const players = settings.mode === 'party' ? settings.players : [];
   const countInBars = settings.countIn ? 1 : 0;
@@ -221,13 +224,11 @@ export default function App() {
   }, []);
 
   const playing = phase === 'playing';
-  const packNames = PACKS.filter((p) => settings.packs.includes(p.id))
-    .map((p) => p.name)
-    .join(', ');
-  const wordCount = PACKS.filter((p) => settings.packs.includes(p.id)).reduce(
-    (n, p) => n + p.groups.reduce((m, g) => m + g.words.length, 0),
-    0,
-  );
+  const ownOn = settings.packs.includes(CUSTOM_ID) && custom.length > 0;
+  const activePacks = PACKS.filter((p) => settings.packs.includes(p.id));
+  const packNames = [...activePacks.map((p) => p.name), ...(ownOn ? ['Vlastní'] : [])].join(', ');
+  const wordCount =
+    activePacks.reduce((n, p) => n + packWordCount(p), 0) + (ownOn ? custom.reduce((n, g) => n + g.length, 0) : 0);
 
   return (
     <div className={'app' + (settings.big ? ' big' : '') + (playing ? ' is-playing' : '')}>
@@ -299,7 +300,7 @@ export default function App() {
       <main className="layout">
         <div className="stage">
           <LiveBoard
-            key={settings.seed + settings.scheme + settings.length + settings.packs.join()}
+            key={settings.seed + settings.scheme + settings.length + settings.packs.join() + words}
             bars={bars}
             display={settings.display}
             playing={playing}
